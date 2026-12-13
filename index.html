@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Optik Form Okuyucu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <!-- MASAÜSTÜ GÖRÜNÜMÜ -->
+  <div id="desktop-view" class="hidden">
+    <div class="desktop-card">
+      <h1>Optik Form Okuyucu</h1>
+      <p>Diğer işlemlerin yapılabilmesi için uygulamanın mobil cihazdan açılması gerekir.</p>
+      <button onclick="window.open('form.html', '_blank')">Optik Form Sayfasını Aç / Yazdır</button>
+    </div>
+  </div>
+
+  <!-- MOBİL GÖRÜNÜMÜ -->
+  <div id="mobile-view" class="hidden">
+    <header>
+      <h1>Optik Okuyucu</h1>
+      <a href="form.html" target="_blank" class="print-btn">🖨️ Form</a>
+    </header>
+
+    <!-- Üç Aşamalı Doğrulama -->
+    <div class="verify-toggle">
+      <label>
+        <input type="checkbox" id="chkVerify" checked>
+        ÜÇ AŞAMALI DOĞRULAMA
+      </label>
+      <span class="small">Ardışık 3 okuma aynı olmalıdır.</span>
+    </div>
+
+    <!-- Sekmeler -->
+    <div class="tabs">
+      <button class="tab active" data-target="tab-key">Anahtar</button>
+      <button class="tab" data-target="tab-scan">Öğrenci Tarama</button>
+      <button class="tab" data-target="tab-results">Sonuçlar</button>
+    </div>
+
+    <!-- Sekme: Anahtar -->
+    <div id="tab-key" class="tab-content active">
+      <div class="card">
+        <h2>Cevap Anahtarı</h2>
+        <p id="key-status" class="status">Henüz cevap anahtarı okutulmadı.</p>
+        <div id="key-display" class="grid-answers"></div>
+        <div class="row">
+          <button id="btnScanKey" class="primary">Kamerayı Aç</button>
+          <button id="btnDeleteKey" class="danger">Anahtarı Sil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sekme: Öğrenci Tarama -->
+    <div id="tab-scan" class="tab-content">
+      <div class="card">
+        <h2>Öğrenci Formu Tara</h2>
+        <p class="small">Formun üst kenarı kameranın soluna bakacak şekilde tutun.</p>
+        <div class="row">
+          <button id="btnScanStudent" class="primary">Kamerayı Aç</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sekme: Sonuçlar -->
+    <div id="tab-results" class="tab-content">
+      <div class="card">
+        <h2>Sonuçlar</h2>
+        <div class="row">
+          <button id="btnExportCSV" class="primary">CSV İndir</button>
+          <button id="btnDeleteAll" class="danger">Tümünü Sil</button>
+        </div>
+        <div id="results-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAMERA MODAL (Tam Ekran) -->
+  <div id="camera-modal" class="hidden">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas" class="hidden"></canvas>
+    <div class="camera-overlay">
+      <div id="scan-message" class="scan-message">Formu hizalayın...</div>
+    </div>
+    <button id="btnTorch" class="torch-btn">Fener</button>
+    <button id="btnCloseCamera" class="close-cam">✕</button>
+  </div>
+
+  <!-- POPUP (Uyarılar) -->
+  <div id="popup" class="hidden">
+    <div class="popup-content" id="popup-content">
+      <p id="popup-text"></p>
+      <button id="btnPopupOk">Tamam</button>
+    </div>
+  </div>
+
+  <script src="omr.js"></script>
+  <script src="camera.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
